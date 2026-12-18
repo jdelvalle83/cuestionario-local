@@ -43,9 +43,11 @@ function dibujar(){
     pie.append(el("button",{className:"p",textContent:"Empezar",onclick:()=>ir(1)}));return;
   }
   if(n>N){
-    m.append(el("h1",{textContent:"Listo, revisá y mandá"}),el("p",{textContent:"Tocá «Mandar por WhatsApp» y elegí a Javier. Si algo quedó sin responder, podés volver."}),el("pre",{textContent:respuestas()}));
+    m.append(el("h1",{textContent:"Listo, mandá el archivo"}),el("p",{textContent:"Tocá «Mandar el archivo» y elegí WhatsApp y a Javier. Se manda un archivo con todas tus respuestas. Si algo quedó sin responder, podés volver y completarlo."}),el("p",{id:"est",className:"nota"}),el("pre",{textContent:respuestas()}));
     pie.append(el("button",{className:"g",textContent:"‹ Volver",onclick:()=>ir(N)}),
-      el("button",{className:"p",textContent:"Mandar por WhatsApp",onclick:async()=>{const t=respuestas();if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e.name==="AbortError")return}}location.href="https://wa.me/?text="+encodeURIComponent(t)}}),
+      el("button",{className:"p",textContent:"Mandar el archivo",onclick:async()=>{const f=new File([respuestas()],"respuestas-dos-panchos.txt",{type:"text/plain"});const e=document.getElementById("est");
+        if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:"Respuestas Dos Panchos"});return}catch(x){if(x.name==="AbortError")return}}
+        const a=el("a",{href:URL.createObjectURL(f),download:f.name});document.body.append(a);a.click();a.remove();e.textContent="Se guardó el archivo «respuestas-dos-panchos.txt» en el teléfono. Abrí WhatsApp, tocá el clip y adjuntalo (busca en Descargas)."}}),
       el("button",{textContent:"Copiar",onclick:async e=>{try{await navigator.clipboard.writeText(respuestas());e.target.textContent="Copiado"}catch(x){e.target.textContent="No se pudo"}}}));return;
   }
   const s=D.secciones[n-1];
